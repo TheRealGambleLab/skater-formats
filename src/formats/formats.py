@@ -14,16 +14,6 @@ class GeneSimple:
 	downstream: int # genomic coordinate of nearest downstream gene
 
 @dataclass
-class GeneProp:
-	gene:str # Gene name
-	chrom:str # Chromosome name (chrN)
-	strand:str # Strand (+ or -)
-	tss:int # Genomic coordinate of TSS
-	introns:list[tuple[int,int]] # Genomic coordinate of introns
-	tes:list[int] # Genomic corodinate of TES
-	downstream:int # Number of nucleotides downstream of final CPS to be included in optimization
-
-@dataclass
 class GeneData:
 	gene: str # gene name
 	chrom: str # chromosome
