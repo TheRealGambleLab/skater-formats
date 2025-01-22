@@ -1,5 +1,5 @@
 [project]
-name = "skater-formats"
+name = "formats"
 version = "0.1.0"
 description = "Module holding shared file formats shared between skater modules"
 authors = [
