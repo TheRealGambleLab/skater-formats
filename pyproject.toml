@@ -1,0 +1,16 @@
+[project]
+name = "skater-formats"
+version = "0.1.0"
+description = "Module holding shared file formats shared between skater modules"
+authors = [
+	{name = "Joshua Saltzberg", email = "joshua.saltzberg@einsteinmed.edu"},
+]
+dependencies = [
+	"numpy>=1.24.3",
+]
+requires-python = ">=3.9.19"
+readme = "README.md"
+license = {text = "MIT"}
+
+[tool.pdm]
+distribution = false
