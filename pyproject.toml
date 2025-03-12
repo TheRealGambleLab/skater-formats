@@ -1,6 +1,6 @@
 [project]
 name = "formats"
-version = "0.1.0"
+version = "0.1.1"
 description = "Module holding shared file formats shared between skater modules"
 authors = [
 	{name = "Joshua Saltzberg", email = "joshua.saltzberg@einsteinmed.edu"},

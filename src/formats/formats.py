@@ -23,6 +23,7 @@ class GeneData:
 	cps: np.ndarray # normalized coordinate of CPS
 	pro: np.ndarray # normalized PROseq coverage
 	tt: np.ndarray # normalized TTseq coverage
+	mask: np.ndarray # normalized values for masking tt coverage regions
 
 @dataclass
 class OptimizerSolution:
