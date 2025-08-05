@@ -19,10 +19,10 @@ class GeneData:
 	chrom: str # chromosome
 	strand: str # strand
 	tss: int # genomic coordinate of TSS
-	introns: dict[tuple[int,int],tuple[np.ndarray,np.ndarray]] # dictionary of TSS-normalized intron coordinates to (read_end_position, splice status)
+	introns: dict[tuple[int,int],tuple[np.ndarray,np.ndarray]]|dict[tuple[int,int],list[tuple[np.ndarray,np.ndarray]]] # dictionary of TSS-normalized intron coordinates to (read_end_position, splice status)
 	cps: np.ndarray # normalized coordinate of CPS
 	pro: np.ndarray # normalized PROseq coverage
-	tt: np.ndarray # normalized TTseq coverage
+	tt: np.ndarray|list[np.ndarray] # normalized TTseq coverage
 	mask: np.ndarray # normalized values for masking tt coverage regions
 
 @dataclass
