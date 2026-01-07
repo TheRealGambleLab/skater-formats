@@ -36,10 +36,9 @@ class OptimizerSolution:
 	introns:list[tuple[int,int]] # Genomic coordinates of introns
 	seed:int # Seed used for optimization solution 
 	gen:int # Number of generations of optimization
-	scores:float|list[float] # Best RSS found during optimization
+	scores:float|np.ndarray # Best RSS found during optimization
 	status:str # Status of population at time of optimization
 	parameters:np.ndarray # Parameters of best member of population
-	p_bounds:tuple[float,float]=None # Bounds for elongation rate multiplier
 
 @dataclass
 class OptimizerPopulation:
@@ -58,5 +57,4 @@ class Bounds:
 	splice:tuple[float,float] = (10**-5,10**3)
 	cleave:tuple[float,float] = (10**-5,10**3)
 	elongation:tuple[float,float] = (10.0,15000.0)
-	alpha:tuple[float,float] = (0.31,1)
 	contamination:tuple[float,float] = (10**-5,10**4)
