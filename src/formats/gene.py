@@ -1,40 +1,7 @@
 import numpy as np
 from copy import deepcopy
 
-def overlap(intervals:list[tuple[int,int]]) -> dict[tuple[int,int],list[tuple[int,int]]]:
-	"""overlap sorts a list of introns into windows containing overlapping introns.
-	inputs:
-	intervals - list of introns (start, stop)
-
-	outputs:
-	segments - dictionary where key is (window start, window stop) for overlapping introns
-		and the value is a list of introns within that window. No windows can overlap.
-	"""
-	localInt = deepcopy(intervals)
-	localInt.sort(key = lambda x: (x[0],-1*x[1]))
-	segments = dict()
-	while len(localInt) > 0:
-		check = True
-		bound = [localInt[0][0],localInt[0][1]]
-		temp = [localInt.pop(0)]
-		while check:
-			check = False
-			for i in localInt[:]:
-				if bound[0] <= i[0] <= bound[1]:
-					if i[1] > bound[1]:
-						bound[1] = i[1]
-					temp.append(i)
-					localInt.remove(i)
-					check = True
-				elif bound[0] <= i[1] <= bound[1]:
-					if i[0] < bound[0]:
-						bound[0] = i[0]
-					temp.append(i)
-					localInt.remove(i)
-					check = True
-			temp.sort(key=lambda x: (x[1],x[0]))
-		segments[(bound[0],bound[1])] = temp
-	return segments
+from .events import overlap
 
 class Event:
 	def __init__(self,txend,introns,start,stop,allcrit,base):
