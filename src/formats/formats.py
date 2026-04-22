@@ -26,6 +26,16 @@ class GeneData:
 	mask: np.ndarray # normalized values for masking tt coverage regions
 
 @dataclass
+class SkaterData:
+	gene:str # gene name
+	chrom:str # chromosome
+	strand:str # strand (+ or -)
+	tss:int # genomic coordinate of TSS
+	introns:dict[tuple[int,int],list[tuple[np.ndarray,np.ndarray]]] # dictionary of TSS-normalized intron coordinates to list[(read_end_position, splicing_status)*timepoint number]
+	cps:np.ndarray # normalized coordinate of CPS
+	cov:np.ndarray # numpy table of coverage for each timepoint
+
+@dataclass
 class OptimizerSolution:
 	gene:str # gene name
 	chrom:str # chromosome name (chrN)

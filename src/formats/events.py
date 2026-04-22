@@ -3,7 +3,7 @@ import numpy as np
 from copy import deepcopy
 from collections import defaultdict
 
-from .formats import GeneData
+from .formats import GeneData, SkaterData
 
 def overlap(intervals:list[tuple[int,int,int]]) -> dict[tuple[int,int],list[tuple[int,int,int]]]:
 	localInt = deepcopy(intervals)
@@ -60,9 +60,11 @@ def get_event_code(introns:list[tuple[int,int,int]],cps:list[tuple[int,int]]) ->
 	# Put together and return code
 	return ''.join([f"{i[1]}{i[2]}" for i in temp]) + ''.join([f"J{j[0]}_{j[1]}" for j in junction])
 
-def find_events(gene:GeneData) -> tuple[list[str],list[str]]:
+def find_events(gene:GeneData|SkaterData) -> tuple[list[str],list[str]]:
 	# Get introns
-	if isinstance(gene.introns,(list,tuple)):
+	if isinstance(gene,SkaterData):
+		gene_introns = {i:(np.concatenate([y[0] for y in x]),np.concatenate([y[1] for y in x])) for i, x in gene.introns.items()}
+	elif isinstance(gene.introns,(list,tuple)):
 		temp:dict[tuple[int,int], tuple[list,list]] = defaultdict(lambda: ([], []))
 		for x in gene.introns:
 			for i, (a,b) in x.items():
