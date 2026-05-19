@@ -49,6 +49,7 @@ class OptimizerSolution:
 	scores:float|np.ndarray # Best RSS found during optimization
 	status:str # Status of population at time of optimization
 	parameters:np.ndarray # Parameters of best member of population
+	emperics:np.ndarray=np.array([]) # Emperic parameters
 
 @dataclass
 class OptimizerPopulation:
