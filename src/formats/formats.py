@@ -1,6 +1,6 @@
 import numpy as np
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 @dataclass
 class GeneSimple:
@@ -23,7 +23,6 @@ class GeneData:
 	cps: np.ndarray # normalized coordinate of CPS
 	pro: np.ndarray # normalized PROseq coverage
 	tt: np.ndarray|list[np.ndarray] # normalized TTseq coverage
-	mask: np.ndarray # normalized values for masking tt coverage regions
 
 @dataclass
 class SkaterData:
@@ -49,7 +48,7 @@ class OptimizerSolution:
 	scores:float|np.ndarray # Best RSS found during optimization
 	status:str # Status of population at time of optimization
 	parameters:np.ndarray # Parameters of best member of population
-	empirics:np.ndarray=np.array([]) # Empiric parameters
+	empirics:np.ndarray=field(default_factory=lambda: np.array([])) # Empiric parameters
 
 @dataclass
 class OptimizerPopulation:
