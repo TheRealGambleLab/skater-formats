@@ -60,8 +60,8 @@ class OptimizerPopulation:
 
 @dataclass
 class Bounds:
-	gs:tuple[float,float] = (10**-3,10**5)
-	gb:tuple[float,float] = (10**-3,10**5)
+	gs:tuple[float,float] = (10**-5,10**5)
+	gb:tuple[float,float] = (10**-5,10**5)
 	spawn:tuple[float,float] = (10**-8,10**2)
 	drb:tuple[float,float] = (10**-4,10**4)
 	splice:tuple[float,float] = (10**-5,10**3)
