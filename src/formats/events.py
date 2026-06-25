@@ -74,12 +74,10 @@ def find_events(gene:GeneData|SkaterData) -> tuple[list[str],list[str]]:
 		gene_introns = {i:(np.concatenate(a),np.concatenate(b)) for i, (a,b) in local_introns.items()}
 	else: gene_introns = gene.introns
 
-	# Get locations of all critical points (tss, junctions, and cps)
-	critpoints = list(set([0]+[j for i in gene_introns.keys() for j in i]+list(gene.cps)))
-	critpoints.sort()
-
 	# Assign parameter for each intron and cps
-	introns_v = [(i[0],i[1],j) for j,i in enumerate(gene_introns.keys())]
+	introns = list(gene_introns.keys())
+	introns.sort(key=lambda x: (x[1],x[0]))
+	introns_v = [(i[0],i[1],j) for j,i in enumerate(introns)]
 	cps_v = [(c,j+len(introns_v)) for j,c in enumerate(gene.cps)]
 
 	# Determine event intervals
@@ -87,22 +85,45 @@ def find_events(gene:GeneData|SkaterData) -> tuple[list[str],list[str]]:
 
 	# Get introns included in base event (i.e. those that conflict with cleavage)
 	basic:list[tuple[int,int,int]] = []
+	remove_intervals = []
 	for i,k in intervals.items():
 		if any([i[0] <= c <= i[1] for c in gene.cps]):
 			basic.extend(k)
+			remove_intervals.append(i)
+	for i in remove_intervals:
+		del intervals[i]
 	
 	required_events = list(set([get_event_code(x+basic,cps_v) for x in intervals.values()] + [get_event_code(basic,cps_v)]))
 
 	# Determine which events are optional
 	optional_events = []
+	groups = [i for i in intervals.keys()]
+	groups.sort()
+	next_window = [groups[i+1][0] for i in range(len(groups[:-1]))]+[float('inf')]
 	for intron,(pos,_) in gene_introns.items():
-		for p in pos:
-			local_introns = [i for i in basic]
-			for i,j in intervals.items():
-				if i[0] >= intron[1] and i[1] >= p:
-					local_introns.extend(j)
+		pos_sorted = np.sort(pos)
+		unassigned_positions = np.ones(len(pos_sorted),dtype=bool)
+		local_introns = [i for i in basic]
+
+		if intron in [(i[0],i[1]) for i in basic]:
+			upcoming_window = min([g[0] for g in groups if g[0] > intron[1]], default=float('inf'))
+			if np.any(np.logical_and(pos_sorted < upcoming_window, unassigned_positions)):
+				local_introns = list(set(basic))
+				local_introns.sort(key=lambda x: x[2])
+				optional_events.append(get_event_code(local_introns,cps_v))
+				unassigned_positions[pos_sorted < upcoming_window] = False
+
+		for i,group in enumerate(groups):
+			if intron[0] > group[1]:
+				continue
+			local_introns.extend(intervals[group])
 			local_introns = list(set(local_introns))
+			local_introns.sort(key=lambda x: x[2])
+			idx = np.logical_and(pos_sorted < next_window[i], unassigned_positions)
+			if not np.any(idx):
+				continue
 			optional_events.append(get_event_code(local_introns,cps_v))
+			unassigned_positions[idx] = False
 	optional_events = [i for i in set(optional_events) if i not in required_events]
 
 	return required_events, optional_events
